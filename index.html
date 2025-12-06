@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allergen Site Builder</title>
+    <meta name="theme-color" content="#311b4f"/>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Client-only libs -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container head-wrap">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span class="brand-title">Allergen Site Builder</span>
+        </div>
+        <nav class="nav">
+          <a href="#help" class="link">Help</a>
+          <a href="#about" class="link">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>1) Branding</h2>
+        <div class="grid2">
+          <div>
+            <label class="label">Restaurant name</label>
+            <input id="brandName" class="input" placeholder="Cafe Tu Tu Tango" />
+          </div>
+          <div class="colors">
+            <div>
+              <span>Dark Purple</span>
+              <input id="colorPurple" type="color" value="#311b4f" />
+            </div>
+            <div>
+              <span>Dark Yellow</span>
+              <input id="colorYellow" type="color" value="#b58b00" />
+            </div>
+            <div>
+              <span>Dark Red</span>
+              <input id="colorRed" type="color" value="#8b1c1c" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Build your spreadsheet here</h2>
+        <div class="toolbar">
+          <button id="addCol" class="btn">+ Add Allergen Column</button>
+          <button id="delCol" class="btn">– Remove Last Column</button>
+          <div class="sp"></div>
+          <button id="addRow" class="btn">+ Add Row</button>
+          <button id="delRow" class="btn">– Delete Selected Row</button>
+          <button id="toggleCategory" class="btn">Mark/Unmark as Category</button>
+          <div class="sp"></div>
+          <button id="downloadXlsx" class="btn">Download Spreadsheet (.xlsx)</button>
+        </div>
+
+        <div class="hint">Rules: First row is the header. Column A is <strong>Item / Category</strong>. Other columns are allergens. In cells, click to cycle between blank → <code>X</code> → <code>XR</code> → <code>XB</code> → <code>XK</code> → blank. For categories, end the name with a colon (e.g., <em>Small Plates:</em>).</div>
+
+        <div class="sheet-wrap">
+          <table id="sheet" class="sheet" aria-label="Spreadsheet"></table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) Preview</h2>
+        <div class="grid2">
+          <div>
+            <label class="label">Plain "X" default meaning</label>
+            <select id="plainX" class="input">
+              <option value="cannot" selected>Cannot be modified to avoid</option>
+              <option value="modifiable">Can be modified to avoid</option>
+              <option value="cross">Contains due to cross contamination</option>
+            </select>
+          </div>
+          <div>
+            <label class="label">Ignore rows</label>
+            <label class="row"><input type="checkbox" id="ignorePrintDate" checked> Ignore rows starting with "Print Date"</label>
+            <label class="row"><input type="checkbox" id="ignoreKeyBlock" checked> Ignore "Key" section at the bottom</label>
+          </div>
+        </div>
+        <div class="preview-toolbar">
+          <button id="buildPreview" class="btn">Build preview</button>
+          <span class="muted">Click to parse the grid and render the site preview.</span>
+        </div>
+        <div id="preview" class="preview"></div>
+      </section>
+
+      <section class="card">
+        <h2>4) Generate website</h2>
+        <button id="downloadZip" class="btn" disabled>Download Website (ZIP)</button>
+        <span class="muted">Ready to deploy on GitHub Pages or any static host.</span>
+      </section>
+
+      <section id="help" class="card">
+        <h2>Format guide</h2>
+        <ul>
+          <li><strong>Header row</strong>: first row of the grid.</li>
+          <li><strong>Column A</strong>: Category (end with “:”) or Item name.</li>
+          <li><strong>Cells</strong>: <code>XR</code> (modifiable), <code>XB</code> (cross), <code>XK</code> or plain <code>X</code> (default meaning above).</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Allergen Site Builder</footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
